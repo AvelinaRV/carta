@@ -1,0 +1,150 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&family=Poppins:wght@300;400;600&display=swap');
+
+body {
+    margin: 0;
+    font-family: 'Poppins', sans-serif;
+    background: linear-gradient(180deg, #fff0f5, #ffe4ec);
+    text-align: center;
+    overflow-x: hidden;
+}
+
+/* CONTENEDOR */
+.container {
+    position: relative;
+    z-index: 2;
+    padding: 60px 20px;
+}
+
+/* ANIMACIÓN ENTRADA */
+.fade {
+    animation: aparecer 1s ease-in-out;
+}
+
+@keyframes aparecer {
+    from { opacity: 0; transform: translateY(15px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* TÍTULO */
+h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.2rem;
+    color: #c2185b;
+    margin-bottom: 40px;
+}
+
+/* MENÚ */
+.menu {
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+    align-items: center;
+}
+
+/* BOTONES */
+.btn {
+    text-decoration: none;
+    background: white;
+    color: #c2185b;
+    padding: 14px 35px;
+    border-radius: 40px;
+    font-weight: 600;
+    border: 2px solid #ffc1d9;
+    box-shadow: 0 6px 18px rgba(255, 182, 193, 0.4);
+    transition: all 0.3s ease;
+}
+
+.btn:hover {
+    background: #ffc1d9;
+    color: white;
+    transform: scale(1.05);
+}
+
+/* CARTA */
+.carta {
+    max-width: 650px;
+    margin: auto;
+    background: rgba(255,255,255,0.9);
+    padding: 40px;
+    border-radius: 20px;
+    box-shadow: 0 15px 35px rgba(255, 182, 193, 0.4);
+    text-align: left;
+    backdrop-filter: blur(8px);
+}
+
+.carta p {
+    margin-bottom: 18px;
+    line-height: 1.7;
+    font-size: 1rem;
+}
+
+.firma {
+    text-align: right;
+    font-weight: 600;
+    margin-top: 20px;
+}
+
+/* GALERÍA */
+.galeria {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 20px;
+}
+
+.galeria img {
+    width: 260px;
+    border-radius: 20px;
+    box-shadow: 0 10px 25px rgba(255,182,193,0.4);
+    transition: 0.3s ease;
+}
+
+.galeria img:hover {
+    transform: scale(1.05);
+}
+
+/* RESPONSIVE */
+@media (max-width: 768px) {
+    h1 {
+        font-size: 1.8rem;
+    }
+
+    .carta {
+        padding: 25px;
+    }
+
+    .galeria img {
+        width: 90%;
+    }
+}
+
+/* CORAZONES */
+.hearts {
+    position: fixed;
+    width: 100%;
+    height: 100%;
+    top: 0;
+    left: 0;
+    pointer-events: none;
+    overflow: hidden;
+    z-index: 0;
+}
+
+.heart {
+    position: absolute;
+    bottom: -20px;
+    color: rgba(255, 105, 180, 0.5);
+    font-size: 20px;
+    animation: floatUp 8s linear infinite;
+}
+
+@keyframes floatUp {
+    0% {
+        transform: translateY(0) scale(1);
+        opacity: 1;
+    }
+    100% {
+        transform: translateY(-100vh) scale(1.5);
+        opacity: 0;
+    }
+}
